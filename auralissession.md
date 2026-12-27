@@ -3376,3 +3376,14 @@ Full entry in `AURALIS_SESSION.md`. Summary:
 - `ed24ae7` reads them as notes instead: 0 note or chord lines sung; vowelless syllables 1,990 → 44; 116 related tests passed.
 - An aggregate songwriting profile was given to the owner.
 - Non-lyric files in the folder were not opened.
+
+
+## Session 034 — 2026-12-27 — Restart after data loss, installer fix, Prinze rebuilt
+
+Full entry in `AURALIS_SESSION.md`. Summary:
+- Local app data, including the Session 032 voice and its backup, was gone, apparently from a Windows reinstall. The repo was intact.
+- Full suite: 327 passed, 1 failed (environment: copied venv `python.exe`), 6 skipped.
+- `696a8b6` adds a Windows icon. `572fa62` stops the Seed-VC installer ending up with a CPU-only PyTorch and reporting success.
+- Prinze was rebuilt from new takes: 198 clips / 15:13, 2,500 steps, backed up outside app data.
+  - Untrained vs trained: notes within 50 c 95.4% → 96.6%; speaker similarity 0.797 → 0.818. A small gain at most; words not checked.
+- Next: owner listens to A/B, more singing, one whole song end to end.

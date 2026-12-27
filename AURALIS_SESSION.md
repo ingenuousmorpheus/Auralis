@@ -882,3 +882,56 @@ Real pasted lyrics carry the songwriter's own notes, and the parser sang them:
 - Restart Lana with `Start LANA.bat`.
 - `written_chords` could later seed the blueprint's chords. That is not done yet; it needs an owner decision on whether written chords should override the composer.
 - Unpushed: `0d90feb`, `4e05314`, `ed24ae7` and these notes.
+
+
+## Session 034 — 2026-12-27 — Restart after data loss, installer fix, Prinze rebuilt
+
+**Owner instructions:** start Auralis and report; a desktop shortcut; build a voice from new raw vocal takes; install Seed-VC; fix and push the installer; write and push these notes.
+
+### State found
+- Repo clean on `main` at `60600ea`, matching GitHub. The four items Session 033 listed as unpushed were already published.
+- The app's local data (voices, projects, music library, Seed-VC provider) was gone, apparently lost when Windows was reinstalled. No copy was found on the drives checked.
+- **This includes the Session 032 voice and its backup**, which lived in the same app-data folder. The Session 032 revert path and A/B decision no longer apply.
+
+### Checks
+- Full suite, 24 files with isolated app data: **327 passed, 1 failed, 6 skipped**.
+  - Failure: `test_models.py::test_planned_providers_plug_into_the_worker_lifecycle`. It copies the venv's `python.exe`, which then stops with "No pyvenv.cfg file". It passes on the base Python, so it is an environment problem. The test is not fixed.
+  - Skips: 5 need `faster_whisper`, 1 needs `AURALIS_LIVE_VOICE`.
+- Vite production build passed. Backend healthy, frontend 200, no console errors.
+- The suite was not rerun after the installer change; no Python or JS changed.
+
+### Shortcut (`696a8b6`)
+- `docs/auralis.ico` added. The desktop shortcut runs `Run Auralis.bat` with the project venv first on PATH; a cold start was tested.
+- Run directly, `Run Auralis.bat` uses the system Python, which lacks the packages on this PC.
+
+### Seed-VC installer (`572fa62`)
+- **Bug:** it reported success with a CPU-only PyTorch. An unpinned `accelerate` replaced `torch 2.4.0+cu121` with 2.16.0, and failed steps were not detected.
+- **Fix:** `tools/install_seed_vc.ps1` pins torch, torchvision, torchaudio and `accelerate`, checks every step's exit code, runs `pip check`, and stops if the PyTorch build is CPU-only.
+- **Verified** with a fresh install in a temporary folder: exit 0, CUDA available, no broken requirements.
+
+### Prinze rebuilt (local voice data; nothing in Git)
+- Two new unaccompanied takes. Working copies were cleaned (70 Hz high-pass, gentle rumble reduction, slow level matching, -3 dBFS peak limit; no tuning or effects). Originals untouched.
+- New voice `b0fa83359592`: **198 clips / 15:13**, readiness **66**. Auralis still recommends 30-45 min. The lost voice had 201 clips / 23:13.
+- Trained the full 2,500 steps; last loss 0.548.
+- Backed up outside app data, under git-excluded `samples/voice-backups/`.
+
+**Comparison** (the same 40 s verse converted by both; speaker similarity is to the owner's own clips):
+
+| | A: untrained | B: trained |
+|---|---|---|
+| Notes within 50 c of the guide | 95.4% | 96.6% |
+| Median pitch error | 10 c | 10 c |
+| Speaker similarity | 0.797 | 0.818 |
+
+- For reference: the owner's own clips average 0.796, the guide singer 0.417.
+- **Honest read:** a small gain at most. B was ahead in four of five 8-second parts and behind in one.
+- Not directly comparable with Session 032: different clips, verse and pitch tolerance.
+- **Not checked:** whether the words stay clear (the speech tool isn't installed). No whole song has been made since the reinstall, only vocal conversions.
+
+### Open
+- Owner listens to A/B (git-excluded `samples/voice-takes-2026-12-27/`).
+- More singing, toward 30 min, is the most likely route to a better voice.
+- My Music and Projects are empty. No My Music redesign without the owner's go-ahead.
+- Make one whole song end to end on the new install.
+- `Run Auralis.bat` could find the project venv itself.
+- Still an owner decision: should written chords override the composer?
